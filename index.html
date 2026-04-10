@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ceremoni-Flow | Digital Körordning</title>
+    <style>
+        :root {
+            --primary: #4a5568;
+            --secondary: #edf2f7;
+            --accent: #2c5282;
+            --success: #48bb78;
+            --warning: #ed8936;
+            --text: #2d3748;
+            --bg: #f7fafc;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 600px;
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        header {
+            border-bottom: 2px solid var(--secondary);
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+        }
+
+        h1 {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin: 0;
+        }
+
+        .ceremony-info {
+            font-size: 0.9rem;
+            color: #718096;
+            margin-top: 0.5rem;
+        }
+
+        .checklist {
+            list-style: none;
+            padding: 0;
+        }
+
+        .check-item {
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            background: var(--secondary);
+            margin-bottom: 0.75rem;
+            border-radius: 8px;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        .check-item:hover {
+            background: #e2e8f0;
+        }
+
+        .check-item.completed {
+            background: #c6f6d5;
+            opacity: 0.8;
+        }
+
+        .checkbox {
+            width: 24px;
+            height: 24px;
+            border: 2px solid var(--primary);
+            border-radius: 4px;
+            margin-right: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+        }
+
+        .completed .checkbox::after {
+            content: '✓';
+            color: var(--success);
+            font-weight: bold;
+        }
+
+        .label-container {
+            flex-grow: 1;
+        }
+
+        .task-name {
+            font-weight: 600;
+            display: block;
+        }
+
+        .task-meta {
+            font-size: 0.8rem;
+            color: #718096;
+        }
+
+        .status-bar {
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 2px solid var(--secondary);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .progress-pill {
+            background: var(--accent);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Begravningsceremoni</h1>
+        <div class="ceremony-info">
+            <strong>Plats:</strong> Skogskapellet | <strong>Tid:</strong> 11:00 <br>
+            <strong>Ansvarig:</strong> Vaktmästare Erik
+        </div>
+    </header>
+
+    <ul class="checklist" id="checklist">
+        <li class="check-item" onclick="toggleTask(this)">
+            <div class="checkbox"></div>
+            <div class="label-container">
+                <span class="task-name">Ljudutrustning testad</span>
+                <span class="task-meta">Mikrofoner och musik</span>
+            </div>
+        </li>
+
+        <li class="check-item" onclick="toggleTask(this)">
+            <div class="checkbox"></div>
+            <div class="label-container">
+                <span class="task-name">Blommor arrangerade</span>
+                <span class="task-meta">Vas och dekorationer</span>
+            </div>
+        </li>
+
+        <li class="check-item" onclick="toggleTask(this)">
+            <div class="checkbox"></div>
+            <div class="label-container">
+                <span class="task-name">Stolar ordnade</span>
+                <span class="task-meta">Antal och placering</span>
+            </div>
+        </li>
+
+        <li class="check-item" onclick="toggleTask(this)">
+            <div class="checkbox"></div>
+            <div class="label-container">
+                <span class="task-name">Belysning justerad</span>
+                <span class="task-meta">Stämning och funktion</span>
+            </div>
+        </li>
+    </ul>
+
+    <div class="status-bar">
+        <span id="status-text">0 av 5 klart</span>
+        <span class="progress-pill" id="progress">0%</span>
+    </div>
+</div>
+
+<script>
+    function toggleTask(element) {
+        element.classList.toggle('completed');
+        updateProgress();
+    }
+
+    function updateProgress() {
+        const items = document.querySelectorAll('.check-item');
+        const completed = document.querySelectorAll('.check-item.completed').length;
+        const total = items.length;
+        const percent = Math.round((completed / total) * 100);
+        
+        document.getElementById('status-text').textContent = completed + ' av ' + total + ' klart';
+        document.getElementById('progress').textContent = percent + '%';
+    }
+</script>
+
+</body>
+</html>
